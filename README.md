@@ -9,6 +9,10 @@
 >
 > This project is provided exclusively for learning, cybersecurity awareness, and testing with **synthetic, non-sensitive sample data**. Do not enter real credentials or use this software to collect, distribute, validate for account access, or misuse anyone's tokens. A format match does **not** mean a token is genuine or active.
 
+## Preview
+
+![TokenChecker terminal preview](assets/preview.webp)
+
 ## Features
 
 - Fully local regular-expression format checks; **no Discord API calls**
@@ -24,7 +28,9 @@
 
 ## Quick start
 
-```powershell
+Repository: [https://github.com/wqzx0/TokenChecker](https://github.com/wqzx0/TokenChecker)
+
+```text
 git clone https://github.com/wqzx0/TokenChecker
 cd TokenChecker
 go run .
@@ -34,7 +40,7 @@ Enter a **synthetic** three-segment string when prompted; type `exit` to quit. F
 
 ## Build on Windows
 
-```powershell
+```text
 go build -o TokenChecker.exe .
 .\TokenChecker.exe
 ```
