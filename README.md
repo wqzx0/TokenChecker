@@ -25,7 +25,7 @@
 ## Quick start
 
 ```powershell
-git clone https://github.com/wqzx0/TokenChecker.git
+git clone https://github.com/wqzx0/TokenChecker
 cd TokenChecker
 go run .
 ```
