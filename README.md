@@ -1,69 +1,35 @@
 # TokenChecker
 
-![Go](https://img.shields.io/badge/Language-Go-00ADD8?style=flat-square&logo=go) ![Version](https://img.shields.io/badge/Version-5.0.0-blue?style=flat-square) ![Mode](https://img.shields.io/badge/Mode-Offline-green?style=flat-square) ![Purpose](https://img.shields.io/badge/Purpose-Educational-orange?style=flat-square)
+A small Python CLI for checking the format of synthetic three-part strings offline. It uses only the Python standard library.
 
-**TokenChecker** is a lightweight, offline CLI utility written in Go for examining the *structure* of Discord-style token strings. Developed by [WQZX](https://github.com/wqzx0).
-
-> [!IMPORTANT]
-> **EDUCATIONAL PURPOSES ONLY — AUTHORIZED USE ONLY**
->
-> This project is provided exclusively for learning, cybersecurity awareness, and testing with **synthetic, non-sensitive sample data**. Do not enter real credentials or use this software to collect, distribute, validate for account access, or misuse anyone's tokens. A format match does **not** mean a token is genuine or active.
-
-## Preview
-
-![TokenChecker terminal preview](assets/preview.webp)
-
-## Features
-
-- Fully local regular-expression format checks; **no Discord API calls**
-- Colored CLI and ASCII-art banner
-- Animated scan progress and timestamped results
-- Partially masked results and automatic screen refresh
-- No third-party Go dependencies
-
-## Requirements
-
-- [Go](https://go.dev/dl/) installed
-- Terminal with ANSI color support (Windows Terminal recommended)
+![TokenChecker v5.0.0 showing a masked sample and a format-only result](assets/preview.png)
 
 ## Quick start
 
-Repository: [https://github.com/wqzx0/TokenChecker](https://github.com/wqzx0/TokenChecker)
+With Python 3 installed, run the following in a terminal.
 
-```text
-git clone https://github.com/wqzx0/TokenChecker
+```sh
+git clone https://github.com/wqzx0/TokenChecker.git
 cd TokenChecker
-go run .
+python main.py
 ```
 
-Enter a **synthetic** three-segment string when prompted; type `exit` to quit. For example, `example.test.value` is a shape-only sample, not a credential.
+Use `python3` if that's your Python 3 command. Enter `demo.part_2.test-3` and press Enter. The terminal hides your input, then displays a partially masked copy. Type `exit` to quit.
 
-## Build on Windows
+> **Use synthetic samples only.** The first half of each sample may be visible on screen. A `VALID TOKEN` result confirms syntax only. TokenChecker never contacts a service or checks whether credentials work.
 
-```text
-go build -o TokenChecker.exe .
-.\TokenChecker.exe
-```
+## Format rules
 
-## How validation works
+Each sample must contain exactly three nonempty parts separated by dots. Each part accepts ASCII letters, digits, underscores and hyphens.
 
-The current checker accepts three nonempty dot-separated parts, using only letters, digits, underscores, and hyphens (`^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$`). **This is a simple string-shape test, not a definitive Discord token format specification.**
+| Sample | Result | Reason |
+| --- | --- | --- |
+| `demo.part_2.test-3` | Valid | All three parts match |
+| `demo..test` | Invalid | Empty middle part |
+| `demo.part.test!` | Invalid | Unsupported character |
 
-| Result | Meaning |
-| --- | --- |
-| `VALID FORMAT` | Input matches this local expression; authenticity and activity are unknown. |
-| `INVALID FORMAT` | Input does not match this local expression. |
+## Terminal options
 
-## Security and privacy
-
-- The program does not intentionally transmit, save, or authenticate credentials.
-- Input is **visible while typing** and **partially visible in the output**, so do not supply secrets.
-- Prefer fabricated inputs only; never commit secrets, screenshots of real tokens, or credential dumps.
-
-## Disclaimer
-
-TokenChecker is an independent educational project, not affiliated with or endorsed by Discord. Users are responsible for ensuring that any use complies with applicable law and platform policies. **An educational disclaimer does not guarantee exemption from GitHub's acceptable-use rules.**
-
-## License
-
-See [LICENSE](LICENSE).
+- `python main.py --no-animation` skips the progress animation.
+- `python main.py --version` prints the installed version.
+- `python main.py < samples.txt` reads one sample per line and prints timestamped results.
