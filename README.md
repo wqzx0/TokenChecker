@@ -1,8 +1,10 @@
-# TokenChecker
+<h1 align="center">TokenChecker</h1>
 
-A small Python CLI for checking the format of synthetic three-part strings offline. It uses only the Python standard library.
+<p align="center">Check the format of synthetic three-part strings offline using only the Python standard library.</p>
 
-![TokenChecker v5.0.0 showing a masked sample and a format-only result](assets/preview.png)
+<p align="center">Python · CLI · <a href="https://github.com/wqzx0">WQZX</a></p>
+
+<p align="center"><img src="assets/preview.png" alt="TokenChecker v5.0.0 showing a masked sample and a format-only result"></p>
 
 ## Quick start
 
